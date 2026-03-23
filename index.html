@@ -1,0 +1,126 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { useState, FormEvent } from 'react';
+import { motion } from 'motion/react';
+import { Eye, EyeOff, Info } from 'lucide-react';
+
+export default function App() {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleLogin = (e: FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    // Simulate login delay
+    setTimeout(() => {
+      setIsLoading(false);
+      alert('This is a UI mockup. No data was sent.');
+    }, 1500);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#191B1D] flex flex-col items-center justify-center p-4 font-sans text-white">
+      {/* Logo Area */}
+      <motion.div 
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-8"
+      >
+        <h1 className="text-4xl font-black tracking-tighter italic">ROBLOX</h1>
+      </motion.div>
+
+      {/* Login Container */}
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="w-full max-w-[400px] bg-[#2B2D2F] rounded-lg p-8 shadow-2xl border border-white/5"
+      >
+        <h2 className="text-2xl font-bold mb-6 text-center">Login to Roblox</h2>
+
+        <form onSubmit={handleLogin} className="space-y-4">
+          {/* Username Input */}
+          <div className="space-y-1">
+            <input
+              type="text"
+              placeholder="Username/Email/Phone"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              className="w-full bg-[#191B1D] border border-[#404244] rounded px-3 py-2.5 focus:border-white focus:outline-none transition-colors placeholder:text-[#8E9299]"
+              required
+            />
+          </div>
+
+          {/* Password Input */}
+          <div className="relative space-y-1">
+            <input
+              type={showPassword ? "text" : "password"}
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full bg-[#191B1D] border border-[#404244] rounded px-3 py-2.5 focus:border-white focus:outline-none transition-colors placeholder:text-[#8E9299]"
+              required
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-2.5 text-[#8E9299] hover:text-white transition-colors"
+            >
+              {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+            </button>
+          </div>
+
+          {/* Login Button */}
+          <button
+            type="submit"
+            disabled={isLoading}
+            className={`w-full py-2.5 rounded font-bold text-lg transition-all ${
+              isLoading 
+                ? 'bg-[#393B3D] text-[#8E9299] cursor-not-allowed' 
+                : 'bg-white text-black hover:bg-[#E3E3E3] active:scale-[0.98]'
+            }`}
+          >
+            {isLoading ? 'Logging in...' : 'Log In'}
+          </button>
+
+          {/* Forgot Password */}
+          <div className="text-center">
+            <a href="#" className="text-sm text-[#8E9299] hover:underline">Forgot Password or Username?</a>
+          </div>
+        </form>
+
+        <div className="mt-8 pt-6 border-t border-[#404244] text-center space-y-4">
+          <p className="text-[#8E9299]">Don't have an account?</p>
+          <button className="w-full py-2 rounded border border-white font-bold hover:bg-white/5 transition-colors">
+            Sign Up
+          </button>
+        </div>
+      </motion.div>
+
+      {/* Footer Links */}
+      <div className="mt-8 flex flex-wrap justify-center gap-4 text-xs text-[#8E9299]">
+        <a href="#" className="hover:underline">Privacy Policy</a>
+        <a href="#" className="hover:underline">Terms of Use</a>
+        <a href="#" className="hover:underline">Help</a>
+      </div>
+
+      {/* Disclaimer for Safety */}
+      <div className="mt-12 max-w-[400px] p-4 bg-yellow-500/10 border border-yellow-500/20 rounded-lg flex gap-3 items-start">
+        <Info className="text-yellow-500 shrink-0" size={20} />
+        <p className="text-xs text-yellow-200/80">
+          <strong>Disclaimer:</strong> This is a UI mockup created for educational and design demonstration purposes. It is not affiliated with Roblox Corporation.
+        </p>
+      </div>
+    </div>
+  );
+}
+
